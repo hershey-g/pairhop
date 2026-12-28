@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" />
     <link rel="stylesheet" href="/style.css" />
     <script type="module" src="/main.js"></script>
+    <script type="module" src="/play.js"></script>
   </head>
   <body>
     <svg class="sprite" width="0" height="0" aria-hidden="true">
@@ -69,6 +70,35 @@
         <rect x="10" y="28" width="14" height="8" rx="4" fill="#12C2B0" />
         <rect x="40" y="28" width="14" height="8" rx="4" fill="#12C2B0" />
       </symbol>
+      <symbol id="b-phone" viewBox="0 0 48 88">
+        <rect width="48" height="88" rx="10" fill="#14213D" />
+        <rect x="4" y="5" width="40" height="78" rx="6" fill="#FFFFFF" />
+      </symbol>
+      <symbol id="b-mac" viewBox="0 0 136 88">
+        <rect x="10" width="116" height="76" rx="8" fill="#14213D" />
+        <rect x="15" y="5" width="106" height="66" rx="4" fill="#FFFFFF" />
+        <path d="M0 78 h136 l-6 10 h-124 z" fill="#14213D" />
+      </symbol>
+      <symbol id="v-chat" viewBox="0 0 60 60">
+        <rect x="8" y="12" width="30" height="10" rx="5" fill="#FFFFFF" />
+        <rect x="22" y="26" width="30" height="10" rx="5" fill="#14213D" />
+        <rect x="8" y="40" width="22" height="10" rx="5" fill="#FFFFFF" />
+      </symbol>
+      <symbol id="v-chart" viewBox="0 0 60 60">
+        <rect x="10" y="32" width="10" height="18" rx="2" fill="#14213D" />
+        <rect x="25" y="22" width="10" height="28" rx="2" fill="#FFFFFF" />
+        <rect x="40" y="10" width="10" height="40" rx="2" fill="#14213D" />
+      </symbol>
+      <symbol id="v-camera" viewBox="0 0 60 60">
+        <path d="M30 40 V22" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+        <path d="M30 28 C 16 28, 13 18, 14 11 C 25 11, 30 18, 30 28 Z" fill="#12C2B0" />
+        <path d="M30 32 C 44 32, 47 23, 46 16 C 35 16, 30 23, 30 32 Z" fill="#12C2B0" />
+        <path d="M19 38 h22 l-3 14 h-16 z" fill="#FFC94A" />
+      </symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24">
+        <path d="M4 7.5 h3.5 l1.7-2.5 h5.6 l1.7 2.5 H20 a1.5 1.5 0 0 1 1.5 1.5 v9 a1.5 1.5 0 0 1-1.5 1.5 H4 A1.5 1.5 0 0 1 2.5 18 V9 A1.5 1.5 0 0 1 4 7.5 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+        <circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="2" />
+      </symbol>
       <symbol id="i-x" viewBox="0 0 24 24">
         <path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.46 21H2.39l7.17-8.2L2 3h6.33l4.37 5.78L17.75 3Zm-1.08 16.2h1.7L7.4 4.73H5.58L16.67 19.2Z"/>
       </symbol>
@@ -99,24 +129,34 @@
           <p class="needs">Talking to Skydive needs ChatGPT with Skydive on your Mac. <a href="#need">What you need</a></p>
         </div>
 
-        <div class="stage" aria-hidden="true">
-          <svg class="hop" viewBox="0 0 400 300">
-            <path class="hop-track" d="M100 150 C 122 -20, 308 -20, 330 150" />
-            <path class="hop-arc" d="M100 150 C 122 -20, 308 -20, 330 150" pathLength="100" />
-            <circle class="hop-left" cx="100" cy="150" r="22" />
-            <circle class="hop-right" cx="330" cy="150" r="22" />
-          </svg>
-          <div class="dev laptop">
-            <div class="lid"><div class="scr"><span class="qr"></span><span class="bar y"></span><span class="bar t"></span></div></div>
-            <div class="base"></div>
-          </div>
-          <div class="dev phone">
-            <div class="scr">
-              <span class="tile t"></span>
-              <span class="tile y"></span>
-              <span class="ok">Connected</span>
+        <div class="try">
+          <div class="stage" id="stage" role="group" aria-label="Try Pairhop">
+            <svg class="hop" viewBox="0 0 400 300" aria-hidden="true">
+              <path class="hop-track" d="M108 136 C 130 -18, 306 -18, 328 136" />
+              <path class="hop-arc" d="M108 136 C 130 -18, 306 -18, 328 136" pathLength="100" />
+              <circle class="hop-left" cx="108" cy="136" r="18" />
+              <circle class="hop-right" cx="328" cy="136" r="18" />
+              <circle class="hop-ball" cx="0" cy="0" r="11" />
+            </svg>
+            <div class="dev laptop">
+              <div class="lid">
+                <div class="scr">
+                  <button class="win v-chat" type="button" data-view="chat" aria-label="Show the chat window on the phone"><svg aria-hidden="true"><use href="#v-chat" /></svg></button>
+                  <button class="win v-chart" type="button" data-view="chart" aria-label="Show the chart window on the phone"><svg aria-hidden="true"><use href="#v-chart" /></svg></button>
+                  <div class="pip v-camera" aria-hidden="true"><svg><use href="#v-camera" /></svg></div>
+                </div>
+              </div>
+              <div class="base"></div>
+            </div>
+            <div class="dev phone">
+              <div class="scr">
+                <div class="view v-chat" aria-hidden="true"><svg><use href="#v-chat" /></svg></div>
+                <button class="cam" type="button" aria-label="Show the phone camera on the Mac"><svg aria-hidden="true"><use href="#i-camera" /></svg></button>
+              </div>
             </div>
           </div>
+          <p class="hint"><span class="mouse">Click a window, or drag it to the phone.</span><span class="touch">Tap a window to see it on the phone.</span> The camera goes the other way.</p>
+          <p class="sr" id="stage-status" role="status"></p>
         </div>
       </section>
     </div>
@@ -126,9 +166,34 @@
         <div class="wrap">
           <h2>Three steps. That’s it.</h2>
           <ol class="steps">
-            <li><span class="num">1</span><h3>Install on both</h3><p>Get Pairhop on your iPhone and your Mac.</p></li>
-            <li><span class="num">2</span><h3>Scan the QR</h3><p>Click Pairhop in your Mac’s menu bar and scan the code with your phone.</p></li>
-            <li><span class="num">3</span><h3>Approve the six digits</h3><p>Check the code matches on both screens and approve it on your Mac.</p></li>
+            <li>
+              <div class="play play-teal" id="play-install">
+                <button class="device phone-d" type="button" aria-label="Install on the iPhone"><svg aria-hidden="true"><use href="#b-phone" /></svg><span class="slot"><img src="/icon.svg" alt="" /></span></button>
+                <button class="device mac-d" type="button" aria-label="Install on the Mac"><svg aria-hidden="true"><use href="#b-mac" /></svg><span class="slot"><img src="/icon.svg" alt="" /></span></button>
+              </div>
+              <p class="hint"><span class="mouse">Click</span><span class="touch">Tap</span> each device to install.</p>
+              <h3><span class="num"><b>1</b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 12.5 l4 4 L18 8" /></svg></span>Install on both</h3><p>Get Pairhop on your iPhone and your Mac.</p>
+              <p class="sr" role="status"></p>
+            </li>
+            <li>
+              <div class="play play-yellow" id="play-scan">
+                <div class="device mac-d" aria-hidden="true"><svg><use href="#b-mac" /></svg><span class="code"></span></div>
+                <button class="device phone-d" type="button" aria-label="Scan the code with the phone"><svg aria-hidden="true"><use href="#b-phone" /></svg><span class="finder"></span></button>
+              </div>
+              <p class="hint"><span class="mouse">Drag the phone to the code, or click it.</span><span class="touch">Tap the phone to scan the code.</span></p>
+              <h3><span class="num"><b>2</b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 12.5 l4 4 L18 8" /></svg></span>Scan the QR</h3><p>Click Pairhop in your Mac’s menu bar and scan the code with your phone.</p>
+              <p class="sr" role="status"></p>
+            </li>
+            <li>
+              <div class="play play-teal" id="play-approve">
+                <div class="device phone-d" aria-hidden="true"><svg><use href="#b-phone" /></svg><span class="digits">482<br />913</span></div>
+                <div class="device mac-d"><svg aria-hidden="true"><use href="#b-mac" /></svg><span class="ask"><span class="digits">482 913</span><button type="button">Approve</button></span></div>
+                <svg class="link" viewBox="0 0 180 50" aria-hidden="true"><path d="M18 40 C 45 2, 134 2, 161 40" pathLength="100" /><circle cx="18" cy="40" r="8" /><circle cx="161" cy="40" r="8" /></svg>
+              </div>
+              <p class="hint"><span class="mouse">Click</span><span class="touch">Tap</span> Approve on the Mac.</p>
+              <h3><span class="num"><b>3</b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 12.5 l4 4 L18 8" /></svg></span>Approve the six digits</h3><p>Check the code matches on both screens and approve it on your Mac.</p>
+              <p class="sr" role="status"></p>
+            </li>
           </ol>
         </div>
       </section>
@@ -142,7 +207,7 @@
               <div class="body">
                 <h3>iPhone</h3>
                 <p>Your remote. See every Mac screen, share your camera and talk to Skydive.</p>
-                <a id="iphone-cta" class="btn yellow pending" aria-disabled="true">Beta invite coming soon</a>
+                <a id="iphone-cta" class="btn yellow pending" aria-disabled="true">Coming soon</a>
                 <p id="iphone-note" class="fine">iOS 18 or later.</p>
               </div>
             </article>
@@ -160,7 +225,7 @@
               <div class="body">
                 <h3>Android and XREAL</h3>
                 <p>Pairhop XR. See your Mac screens on an Android phone or XREAL Aura glasses, and talk to Skydive.</p>
-                <a id="android-cta" class="btn yellow pending" aria-disabled="true">Beta coming soon</a>
+                <a id="android-cta" class="btn yellow pending" aria-disabled="true">Coming soon</a>
                 <p class="fine">Android 10 or later, or XREAL Aura on Android XR. Same Wi-Fi as your Mac, or Tailscale after pairing once. Needs the Pairhop Mac app.</p>
               </div>
             </article>
@@ -169,7 +234,7 @@
               <div class="body">
                 <h3>Windows</h3>
                 <p>Pairhop for Windows PCs, with the same one-scan pairing.</p>
-                <span class="btn outline">Coming soon</span>
+                <span class="btn pending">Coming soon</span>
               </div>
             </article>
           </div>
